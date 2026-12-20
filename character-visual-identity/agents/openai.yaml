@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character Visual Identity"
+  short_description: "Build consistent, photorealistic character references"
+  default_prompt: "Use $character-visual-identity to research my character, establish a realistic visual reference for a specific period, and check consistency across views."

@@ -1,9 +1,11 @@
 ---
-name: identidade-visual-personagem
-description: Pesquise, construa e reutilize identidades visuais fotorrealistas de personagens históricos, bíblicos, reais ou fictícios. Use para humanizar personagens de anime, mangá, jogos e ilustrações, para reconstrução de aparência, curadoria de retratos, fichas faciais e corporais, envelhecimento e continuidade entre cenas, inclusive ao derivar uma caricatura de uma base realista. Evite para biografias sem objetivo visual, retoques avulsos ou ilustrações genéricas.
+name: character-visual-identity
+description: Research, build, and reuse photorealistic character references for historical and biblical figures, real people, and fictional characters. Use for realistic interpretations of illustrated characters, facial and full-body reference sheets, aging studies, costume research, and visual continuity across scenes. Start with a realistic reference when developing a stylized version. Skip generic illustrations, standalone retouching, and biographies without a visual goal.
 ---
 
-# Identidade visual de personagem
+# Character Visual Identity
+
+Respond in the user's language. Translate explanations and review notes as needed. Preserve the exact JSON keys, enum values, and script names used by the validators.
 
 Trabalhe por projeto. Use a biblioteca indicada pelo usuário ou a existente no projeto. Se precisar criar uma, use personagens/<identificador>/ na área persistente do projeto. Em chat sem projeto use outputs/personagens/ e informe onde ficou. Nunca grave personagens na instalação global nem importe um rosto ou estilo de outro cliente sem autorização.
 

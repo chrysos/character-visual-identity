@@ -1,80 +1,81 @@
-# Identidade visual de personagem
+# Character Visual Identity
 
-Skill para Codex que ajuda a manter a aparência de uma pessoa ou personagem entre imagens. Organiza referências por fase da vida, registra decisões aprovadas e compara cada nova imagem com a matriz visual escolhida.
+A Codex skill for keeping a character recognizable across portraits, full-body studies, and scenes. It helps you compare sources, document artistic choices, and check each new image against an approved reference.
 
-**Prévia experimental em português.** A geração depende de uma ferramenta de imagem disponível no seu ambiente. Os scripts locais ajudam a revisar as imagens e não fazem reconhecimento facial.
+**Experimental preview.** Image generation requires an image tool in your environment. The local scripts check measurements and review records. A person makes the final visual judgment.
 
-## Estudos de identidade visual
+## 01 · Barack Obama, December 2012
 
-### 01 · Barack Obama em dezembro de 2012
+**How do you preserve a face when the expression changes?** A smile changes the shape of the mouth and how full the cheeks appear. For this study, we used three photographs to answer different questions.
 
-**Como preservar o rosto quando a expressão muda?** O sorriso altera a abertura da boca e o volume aparente das bochechas. Neste estudo, cada fotografia ajudou a responder a uma pergunta diferente.
+> Use $character-visual-identity to reconstruct Barack Obama’s appearance in December 2012. Show a neutral expression from the front, in three-quarter view, and in profile. Keep the camera and lighting fixed. Preserve natural asymmetries as the head turns.
 
-> Reconstrua a aparência de Barack Obama em dezembro de 2012. Mostre o rosto de frente, em três quartos e de perfil, com expressão neutra. Mantenha a câmera e a iluminação fixas. Preserve as assimetrias naturais ao girar a cabeça.
+![AI-generated study of Barack Obama in three views, based on his appearance in December 2012](examples/obama-2012.png)
 
-![Estudo sintético de Barack Obama em três ângulos, inspirado em dezembro de 2012](exemplos/obama-2012.png)
+*AI-generated reconstruction. This three-view study predates the current five-view protocol.*
 
-*Imagem gerada por IA. Esta prancha de três vistas é anterior ao protocolo atual de cinco ângulos.*
-
-| Referência fotográfica | O que observar |
+| Photographic reference | What it tells us |
 | --- | --- |
-| [Retrato frontal](https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg) | Largura do rosto, implantação do cabelo e posição das orelhas. |
-| [Registro no Salão Oval](https://commons.wikimedia.org/wiki/File:Barack_Obama_in_the_Oval_Office.jpg) | Abertura das pálpebras e formato dos lábios em repouso. A mão encobre parte da mandíbula. |
-| [Vista lateral](https://commons.wikimedia.org/wiki/File:Barack_Obama_profile.jpg) | Contorno do nariz e do queixo. A inclinação da cabeça limita a precisão do perfil reconstruído. |
+| [Front portrait](https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg) | Face width, hairline, and ear placement. |
+| [Oval Office photograph](https://commons.wikimedia.org/wiki/File:Barack_Obama_in_the_Oval_Office.jpg) | Eyelid opening and lip shape at rest. A hand obscures part of the jaw. |
+| [Side view](https://commons.wikimedia.org/wiki/File:Barack_Obama_profile.jpg) | Nose and chin contours. The head tilt limits the precision of the reconstructed profile. |
 
-**Decisão de reconstrução.** Marcamos 66 pontos em cada uma das duas primeiras fotos. Ao trocar a escala de comparação da distância entre olhos e boca pela distância entre as pupilas, a mesma face passou de aparentemente mais estreita a mais larga. Por isso, mantivemos a silhueta do retrato frontal e usamos a segunda foto para orientar a expressão em repouso.
+**Why we kept the frontal outline.** We marked 66 landmarks on each of the first two photographs. When we aligned them using eye-to-mouth distance, the second face appeared narrower. When we used the distance between the pupils, it appeared wider. We kept the outline from the frontal portrait and used the second photograph to guide the resting expression.
 
-## Instalação
+## Install
 
-Com Git, Python 3 e ImageMagick 7 disponíveis, execute em um terminal compatível com Bash. O comando de instalação só copia a skill se o destino ainda não existir.
+You’ll need Git, Python 3, and ImageMagick 7. Run these commands in a Bash-compatible shell.
 
 ```sh
-git clone https://github.com/chrysos/identidade-visual-personagem.git
-cd identidade-visual-personagem
+git clone https://github.com/chrysos/identidade-visual-personagem.git character-visual-identity-repo
+cd character-visual-identity-repo
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r identidade-visual-personagem/requirements.txt
+python -m pip install -r character-visual-identity/requirements.txt
 magick -version
-(cd identidade-visual-personagem && python -I -B -m unittest discover -s tests -v)
+(cd character-visual-identity && python -I -B -m unittest discover -s tests -v)
 ```
 
-Depois que os testes passarem, instale a pasta da skill.
+After the tests pass, install the skill. These commands stop short of overwriting an existing installation.
 
 ```sh
-destino="${CODEX_HOME:-$HOME/.codex}/skills/identidade-visual-personagem"
-mkdir -p "$(dirname "$destino")"
-mkdir "$destino" && cp -R identidade-visual-personagem/. "$destino/"
+dest="${CODEX_HOME:-$HOME/.codex}/skills/character-visual-identity"
+mkdir -p "$(dirname "$dest")"
+mkdir "$dest" && cp -R character-visual-identity/. "$dest/"
 ```
 
-Abra uma nova sessão do Codex com o ambiente virtual ativo. Peça `$identidade-visual-personagem` e informe o personagem, a fase e o uso pretendido. Para atualizar uma instalação existente, compare as versões e preserve suas alterações locais.
+Start a new Codex session with the virtual environment active. Invoke `$character-visual-identity` and describe the subject, time period, and intended use. You can work in your preferred language.
 
-## Como funciona
+**Upgrading from the Portuguese name?** Back up any local changes and move the old `identidade-visual-personagem` folder outside the skills directory before installing. Existing project files keep their original JSON keys and values.
 
-1. **Pesquisa.** Separe registros documentados, inferências e escolhas artísticas. Confira roupa e acessórios em mais de uma referência independente.
-2. **Matriz.** Registre a fase, a anatomia, a pigmentação e a iluminação aprovadas. A ficha atual usa frente, dois ângulos de três quartos e dois perfis. Figurinos completos incluem costas.
-3. **Geração.** Prepare a seleção de referências e confira os anexos antes de gerar. Guarde cada tentativa separadamente.
-4. **Revisão.** Compare recortes, marcos e iluminação. Em retoques, confirme que nenhum pixel externo ao alvo mudou. Um parecer humano ainda é necessário.
+## Workflow
 
-### Conferência local
+1. **Research the subject.** Separate documented traits from estimates and creative choices. Check clothing and accessories against independent sources.
+2. **Approve a reference sheet.** Record the time period, facial structure, coloring, and lighting. Capture the front, both three-quarter views, and both profiles. Add a back view for complete outfits.
+3. **Generate a candidate.** Check the selected references before generation. Save each attempt separately.
+4. **Review the result.** Compare landmarks, lighting, and texture. For local edits, check that every pixel outside the approved area stayed unchanged.
 
-A partir da raiz do repositório, use os modelos de [seleção](identidade-visual-personagem/references/selecao-modelo.json) e [revisão](identidade-visual-personagem/references/revisao-modelo.json) numa pasta de projeto separada. Substitua os exemplos pelos dados do seu projeto, inclusive arquivos, coordenadas e hashes.
+## Run the checks
+
+Copy the [selection template](character-visual-identity/references/selecao-modelo.json) and [review template](character-visual-identity/references/revisao-modelo.json) into a private project folder. Fill in the file paths, coordinates, hashes, and review notes. The detailed guides and validator messages are in Portuguese. Keep JSON keys and controlled values unchanged.
+
+From the repository root, run the first command before generation and the second after completing the review.
 
 ```sh
-python identidade-visual-personagem/scripts/prevenir.py projeto/selecao.json
-# Após gerar e preencher a revisão
-python identidade-visual-personagem/scripts/regressao.py projeto/revisao.json
+python character-visual-identity/scripts/prevenir.py project/selection.json
+python character-visual-identity/scripts/regressao.py project/review.json
 ```
 
-Abra o relatório HTML ao lado da revisão. Só confirme depois de conferir os recortes e pareceres. O código de confirmação identifica a versão inspecionada. Uma alteração exige nova conferência.
+Open the HTML report next to the review file. Inspect the crops and written assessments before confirming. The confirmation code is tied to the version reviewed.
 
-## Limites e privacidade
+## Limitations and privacy
 
-- A verificação depende dos marcos e das classificações informados. Poses livres exigem análise visual. Para uma cena coletiva, revise cada identidade separadamente.
-- A detecção de cópias pode falhar com compressão ou transformações combinadas. Semelhança visual exige julgamento humano.
-- Use apenas arquivos locais confiáveis e autorizados. Relatórios podem incorporar retratos e referências. Mantenha-os fora do repositório público.
+- The scripts rely on the landmarks and labels you supply. They do not perform facial recognition. Review free poses visually and check each character separately in group scenes.
+- Compression and combined transformations can defeat duplicate detection.
+- Use trusted local files that you have permission to use. Reports can embed portraits and source images. Keep them out of public repositories.
 
-[Guia da skill](identidade-visual-personagem/SKILL.md) · [Mapa facial](identidade-visual-personagem/scripts/mapa/guia.md) · [Testes](identidade-visual-personagem/TESTES.md) · [Integridade](identidade-visual-personagem/references/integridade.md)
+[Skill guide](character-visual-identity/SKILL.md) · [Facial mapping](character-visual-identity/scripts/mapa/guia.md) · [Tests](character-visual-identity/TESTES.md) · [Review integrity](character-visual-identity/references/integridade.md)
 
-## Licença
+## License
 
-A [licença MIT](LICENSE) cobre código, instruções e documentação textual. A imagem em `exemplos/` está excluída dessa licença.
+The [MIT License](LICENSE) covers the code, instructions, and written documentation. Images in `examples/` are excluded.
