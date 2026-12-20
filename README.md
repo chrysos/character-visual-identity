@@ -60,6 +60,32 @@ Neither side was photographed in full profile in these three sources. Both profi
 
 The plain shirt and trousers make the silhouette easier to compare across views. They are a study outfit, not a reconstruction of a particular uniform.
 
+## 03 · Cleopatra VII, 40–35 BCE
+
+How do you reconstruct a face when two ancient portraits disagree? We used the marble for frontal proportions and the coin for the profile. Both AI studies show one possible interpretation of the queen in her early thirties.
+
+### Historical references
+
+| [C1 · Berlin marble](https://commons.wikimedia.org/wiki/File:Kleopatrab%C3%BCste_Altes_Museum_Berlin.jpg) | [C2 · Antioch tetradrachm, c. 36 BCE](https://commons.wikimedia.org/wiki/File:Cleopatra_Tetradrachm_Antiochia.jpg) |
+| --- | --- |
+| ![Marble head attributed to Cleopatra VII](examples/cleopatra-vii/C1.jpg) | ![Cleopatra on the left and Antony on the right](examples/cleopatra-vii/C2.jpg) |
+| The oval face narrows toward the chin. The attribution is uncertain. | The left portrait informed the arched nose, prominent chin, waves and diadem. Engraving may exaggerate these features. |
+| Author unlisted, uploaded by Didi46 · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) | Otto Nickl · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+See the [Historical Museum in Oslo](https://www.historiskmuseum.no/english/exhibitions/good-as-gold/cleopatra/index.html) for a comparison of the portraits.
+
+### Facial reconstruction
+
+![AI reconstruction of Cleopatra VII in five views](examples/cleopatra-vii/face.png)
+
+Brown eyes, dark hair and [skin tone](https://www.livescience.com/archaeology/ancient-egyptians/what-did-cleopatra-egypts-last-pharaoh-really-look-like) are artistic choices. Small skin marks vary across views. Two modern photographs informed texture only ([A](https://commons.wikimedia.org/wiki/File:NataliePortmanTIFFSept10.jpg), [B](https://commons.wikimedia.org/wiki/File:Gal_Gadot_by_Gage_Skidmore.jpg)).
+
+### Full-body reconstruction
+
+![Five full-length AI views in a linen study costume](examples/cleopatra-vii/body.png)
+
+The facial sheet guided all five poses. The nominal 160 cm height and average build are drawing conventions. The linen chiton and sandals illustrate a Hellenistic-inspired outfit. The belt knot shifts slightly between views.
+
 ## Install
 
 You’ll need Git, Python 3, and ImageMagick 7. Run these commands in a Bash-compatible shell.
