@@ -143,6 +143,16 @@ The portrait guided the full-body sheet. Both profiles show how the sheath sits 
 
 These unofficial fan studies are independent of the rights holders.
 
+## 06 · Character continuity in action
+
+![Naruto charges with a Rasengan on the left as Sasuke reaches forward with Chidori on the right, beneath the statues at the Valley of the End.](examples/scenes/valley-of-the-end-v1.png)
+
+For this AI-generated fan scene, the skill used both characters’ five-view portraits and full-body studies as references. The camera drops to water level, the wind sweeps their hair back, and both faces turn toward each other.
+
+Compare the profiles with the studio portraits. On the left, look for [Naruto’s](examples/naruto-uzumaki/face.png) blue eye, three cheek marks and swept blond fringe. On the right, follow [Sasuke’s](examples/sasuke-uchiha/face.png) jawline and the strands of black hair framing his cheek.
+
+The scene also shows why costume details need a separate check. Naruto’s spiral patch appears on his right sleeve here. His [full-body reference](examples/naruto-uzumaki/body.png) places it on the left.
+
 ## Install
 
 You’ll need Git, Python 3, and ImageMagick 7. Run these commands in a Bash-compatible shell.
