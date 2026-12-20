@@ -91,7 +91,7 @@ The facial sheet guided all five poses. The nominal 160 cm height and average bu
 You’ll need Git, Python 3, and ImageMagick 7. Run these commands in a Bash-compatible shell.
 
 ```sh
-git clone https://github.com/chrysos/identidade-visual-personagem.git character-visual-identity-repo
+git clone https://github.com/chrysos/character-visual-identity.git character-visual-identity-repo
 cd character-visual-identity-repo
 python3 -m venv .venv
 . .venv/bin/activate
