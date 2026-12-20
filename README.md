@@ -116,6 +116,33 @@ The first attempt lost the thigh wrap in the front view. This revision keeps the
 
 These unofficial fan studies are independent of the rights holders. The original artwork is linked above.
 
+## 05 · Sasuke Uchiha, age 17
+
+This AI study depicts Sasuke at the Team 7 reunion during the Fourth Shinobi World War. He has a neutral expression and dark eyes with the Sharingan inactive. The earlier portrait covered three angles. The two left-side views are inferred.
+
+### Visual references
+
+| Source | What it informed |
+| --- | --- |
+| [Manga retrospective](https://naruto-official.com/en/news/01_1858) | The story period, fringe and expression at rest. |
+| [Anime stills](https://naruto-official.com/en/news/01_1342) and [Team 7 reunion](https://naruto-official.com/en/anime/naruto2/list/01_817) | The closed collar, short sleeves and layers at the waist. |
+| [Tamashii Nations](https://tamashiiweb.com/item/13854/?wovn=en) and [Grandista](https://naruto-official.com/en/news/01_1839) | The rope, leg coverings and sandals. The shirt differs between versions, so the anime guided the collar. |
+| [Grand Prix Final](https://commons.wikimedia.org/wiki/File:2014_Grand_Prix_Final_-_Yuzuru_Hanyu_SP.jpg) and [Sochi](https://commons.wikimedia.org/wiki/File:Yuzuru_Hanyu-Sochi_2014.jpg) | Two photographs of Yuzuru Hanyu helped assess the direction and volume of black hair. |
+
+### Facial study
+
+![Five photographic interpretations of Sasuke with a closed gray collar](examples/sasuke-uchiha/face.png)
+
+The review followed the part at the crown, the gaps in the fringe and the taper at the nape. Some loose strands still arc above the crown. The black hair review combined texture measurements with visual inspection.
+
+### Full-body study
+
+![Five full-length views of Sasuke with a purple rope belt and sheathed sword](examples/sasuke-uchiha/body.png)
+
+The portrait guided the full-body sheet. Both profiles show how the sheath sits behind the belt. The rope ends overlap differently as the figure turns. At this scale, the hair silhouette is visible but individual strands are too small to assess.
+
+These unofficial fan studies are independent of the rights holders.
+
 ## Install
 
 You’ll need Git, Python 3, and ImageMagick 7. Run these commands in a Bash-compatible shell.
