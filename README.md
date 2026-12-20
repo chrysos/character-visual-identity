@@ -86,6 +86,32 @@ Brown eyes, dark hair and [skin tone](https://www.livescience.com/archaeology/an
 
 The facial sheet guided all five poses. The nominal 160 cm height and average build are drawing conventions. The linen chiton and sandals illustrate a Hellenistic-inspired outfit. The belt knot shifts slightly between views.
 
+## 04 · Naruto Uzumaki, age 17
+
+This AI interpretation shows Naruto at rest in his standard Shippuden outfit during the Fourth Shinobi World War. The three-view studies established his likeness. Two new angles reveal his left side.
+
+### Visual references
+
+| Source | What it informed |
+| --- | --- |
+| [Manga retrospective](https://naruto-official.com/en/news/01_1611) | Age and story context, hair silhouette and cheek markings. |
+| [Anime front](https://naruto-official.com/en/anime/naruto2/list/01_445), [rear](https://naruto-official.com/en/anime/naruto2/list/01_446) and [series artwork](https://naruto-official.com/en/anime/naruto2) | Recurring jacket colors, headband ties and sleeve placement. The early episodes only informed the outfit. |
+| [Tamashii Nations](https://tamashiiweb.com/item/13853/?wovn=en) and [Naruto Official](https://naruto-official.com/en/news/01_2732) | Two views of the same figure line helped locate the thigh strap, pouch and sandals. We treated them as one source family. |
+
+### Facial study
+
+![Five photographic interpretations of Naruto with the Leaf forehead protector](examples/naruto-uzumaki/face.png)
+
+The blue eyes are slightly lighter than in the approved three-view portrait. The three marks on each cheek vary in contrast as the head turns.
+
+### Full-body study
+
+![Five full-length views of Naruto in the orange and black Shippuden outfit](examples/naruto-uzumaki/body.png)
+
+The first attempt lost the thigh wrap in the front view. This revision keeps the spiral on the left sleeve and the holster on the right thigh. The near leg hides most of the wrap in the left profile. We used 166 cm as a working height.
+
+These unofficial fan studies are independent of the rights holders. The original artwork is linked above.
+
 ## Install
 
 You’ll need Git, Python 3, and ImageMagick 7. Run these commands in a Bash-compatible shell.
