@@ -9,6 +9,10 @@ Respond in the user's language. Translate explanations and review notes as neede
 
 Trabalhe por projeto. Use a biblioteca indicada pelo usuário ou a existente no projeto. Se precisar criar uma, use personagens/<identificador>/ na área persistente do projeto. Em chat sem projeto use outputs/personagens/ e informe onde ficou. Nunca grave personagens na instalação global nem importe um rosto ou estilo de outro cliente sem autorização.
 
+## Automatic mode
+
+When the user requests automatic execution through portrait and full-body sheets, follow [Automatic mode](references/automatic.md) and run `scripts/automatico.py`. Treat the requested sequence as one stage unless the user explicitly requires intermediate approvals. Keep all research, validation and inspection gates. A technically reviewed portrait may guide a provisional full-body study within this run only. Never replace an approved identity or grant a waiver automatically.
+
 ## Padrão fotográfico comum
 
 Em toda imagem realista, inclusive reutilizações, revisões e cenas coletivas, aplique o [protocolo de consistência fotográfica](references/fotografia.md). Pessoas de qualquer época devem parecer fotografadas pela mesma câmera contemporânea. Mantenha a qualidade de captura independente da idade, do período e da qualidade dos documentos. A certeza histórica de cada traço continua limitada pelas fontes.
@@ -159,3 +163,9 @@ Para escopo `detalhe` ou `cena`, declare vistas com nomes únicos e dispensa esc
 Nas pranchas, rejeite vistas uniformes. Confira a escala horizontal dos marcos extremos quando a distância horizontal na referência atingir 40 px (tolerância de 3%). Abaixo disso, confira a largura manualmente. Na fotometria, o fundo é informativo, salvo quando a chave `fundo` está em `preservar`. Em retoques locais todo pixel externo continua protegido.
 
 Ao ampliar o catálogo, acrescente novas chaves e mantenha as anteriores intactas. Cada inspeção histórica continua vinculada às regras de seus casos. A revisão corrente deve contemplar todas as regras atuais. Alterar ou excluir uma regra histórica exige nova revisão.
+
+### Hair review
+
+For visible hair, include the approved target under preservar.cabelo and follow [Hair review](references/hair.md) before generation and in each review, including full-body views. A prior approval cannot substitute for this check. Reject recurrent wig artifacts even when the reference contains them.
+
+Independently check repeated tufts, local flow and spacing for each angle. Inspect the texture measurements in the regression report. Follow the low-resolution rule in references/hair.md. Never transfer blond contrast thresholds to black hair or use color alone as proof of realism.

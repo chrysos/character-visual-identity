@@ -98,6 +98,10 @@ This AI interpretation shows Naruto at rest in his standard Shippuden outfit dur
 | [Anime front](https://naruto-official.com/en/anime/naruto2/list/01_445), [rear](https://naruto-official.com/en/anime/naruto2/list/01_446) and [series artwork](https://naruto-official.com/en/anime/naruto2) | Recurring jacket colors, headband ties and sleeve placement. The early episodes only informed the outfit. |
 | [Tamashii Nations](https://tamashiiweb.com/item/13853/?wovn=en) and [Naruto Official](https://naruto-official.com/en/news/01_2732) | Two views of the same figure line helped locate the thigh strap, pouch and sandals. We treated them as one source family. |
 
+### Hair references
+
+[Julian Brandt](https://commons.wikimedia.org/wiki/File:Julian_Brandt_Germany_Austria_June_2018.jpg) and a [side profile](https://commons.wikimedia.org/wiki/File:Teen_blonde_hair.jpg) informed the blond color, strand direction and spacing. The revised hair was layered over the approved studies to preserve the face and clothes. In the fourth view the strands still look more parallel than in the other angles.
+
 ### Facial study
 
 ![Five photographic interpretations of Naruto with the Leaf forehead protector](examples/naruto-uzumaki/face.png)
@@ -144,6 +148,18 @@ Start a new Codex session with the virtual environment active. Invoke `$characte
 2. **Approve a reference sheet.** Record the time period, facial structure, coloring, and lighting. Capture the front, both three-quarter views, and both profiles. Add a back view for complete outfits.
 3. **Generate a candidate.** Check the selected references before generation. Save each attempt separately.
 4. **Review the result.** Compare landmarks, lighting, and texture. For local edits, check that every pixel outside the approved area stayed unchanged.
+
+## Automatic mode
+
+> Use $character-visual-identity in automatic mode. Research the subject, generate five portrait views and a matching full-body sheet, and bring both back for editorial review.
+
+The agent handles research, generation, and visual inspection. The [local runner](character-visual-identity/references/automatic.md) checks each selection, pins inputs, and rechecks the portrait before the body step. Missing waivers, changed files, or failed inspections stop the run. The portrait stays provisional until you approve it.
+
+From the repository root, resume an existing attempt with `python -B character-visual-identity/scripts/automatico.py project/attempt-01`. This command reports the next action. It does not invoke a generator or approve an image.
+
+## Hair review
+
+The [hair review guide](character-visual-identity/references/hair.md) explains how to record reference photos and inspect each angle. The checks flag repeated textures and report strand direction, spacing and local contrast. The experimental blond contrast rule does not apply to black hair. Small full-body crops still require visual comparison with the portrait.
 
 ## Run the checks
 

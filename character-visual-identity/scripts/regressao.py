@@ -52,6 +52,13 @@ def executar():
     sha = digest(data['imagem'])
     if sha != data['sha256'] or digest(data['original']) != data['shaOriginal']:
         bloquear(['Arquivo mudou. Refazer a inspeção e os hashes.'])
+    plano = json.loads(file(data["selecao"]).read_bytes())
+    trama = {}
+    if "capilar" in plano or any(k.lower() in ("cabelo","hair") for k in plano["preservar"]):
+        from capilar import validar as validar_cabelo
+        erros = validar_cabelo(p.parent, plano.get("capilar"), data, trama)
+        if erros:
+            bloquear(erros+[json.dumps(trama,ensure_ascii=False)])
     kind = data['tipo']
     if kind not in ('bruta','retocada') or (kind=='bruta') != (sha==data['shaOriginal']):
         bloquear(['Conferir proveniência'])
@@ -76,6 +83,8 @@ def executar():
         parts.append("<p>"+esc(lacuna)+"</p>")
     parts.append("<details><summary>Origens por vista</summary><pre>"+esc(json.dumps(cobertura,ensure_ascii=False,indent=2))+"</pre></details>")
     import fotometria
+    if trama:
+        parts.append("<h2>Textura capilar</h2><pre>"+esc(json.dumps(trama,ensure_ascii=False,indent=2))+"</pre>")
     alertas,foto=fotometria.avaliar(p,data)
     blocked=blocked or bool(alertas)
     parts.append("<h2>Controle fotográfico</h2>")
