@@ -1,0 +1,474 @@
+{
+  "parecerArea": null,
+  "parecerGeometrico": {},
+  "parecerFotografico": null,
+  "selecao": "selecao.json",
+  "shaSelecao": "",
+  "titulo": "",
+  "imagem": "",
+  "original": "",
+  "sha256": "",
+  "shaOriginal": "",
+  "tipo": "bruta",
+  "vistas": [
+    "perfil esquerdo",
+    "três quartos esquerdo",
+    "frente",
+    "três quartos direito",
+    "perfil direito"
+  ],
+  "casos": {
+    "linhas": {
+      "referencia": [
+        "",
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        ""
+      ],
+      "perfil esquerdo": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "três quartos esquerdo": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "frente": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "três quartos direito": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "perfil direito": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ]
+    },
+    "poros": {
+      "referencia": [
+        "",
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        ""
+      ],
+      "perfil esquerdo": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "três quartos esquerdo": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "frente": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "três quartos direito": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "perfil direito": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ]
+    },
+    "naturalidade": {
+      "referencia": [
+        "",
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        ""
+      ],
+      "perfil esquerdo": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "três quartos esquerdo": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "frente": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "três quartos direito": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "perfil direito": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ]
+    },
+    "iris": {
+      "referencia": [
+        "",
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        ""
+      ],
+      "perfil esquerdo": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "três quartos esquerdo": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "frente": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "três quartos direito": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ],
+      "perfil direito": [
+        [
+          0,
+          0,
+          76,
+          58
+        ],
+        "pendente",
+        ""
+      ]
+    }
+  },
+  "contexto": "",
+  "preservados": {
+    "atributo": [
+      "",
+      "pendente",
+      ""
+    ]
+  },
+  "matriz": "",
+  "shaMatriz": "",
+  "parecerFacial": {
+    "perfil esquerdo": {
+      "olhos": [
+        "pendente",
+        ""
+      ],
+      "pálpebras": [
+        "pendente",
+        ""
+      ],
+      "nariz": [
+        "pendente",
+        ""
+      ],
+      "boca": [
+        "pendente",
+        ""
+      ],
+      "contorno": [
+        "pendente",
+        ""
+      ],
+      "assimetrias": [
+        "pendente",
+        ""
+      ],
+      "implantação": [
+        "pendente",
+        ""
+      ],
+      "orelhas": [
+        "pendente",
+        ""
+      ],
+      "pescoço": [
+        "pendente",
+        ""
+      ]
+    },
+    "três quartos esquerdo": {
+      "olhos": [
+        "pendente",
+        ""
+      ],
+      "pálpebras": [
+        "pendente",
+        ""
+      ],
+      "nariz": [
+        "pendente",
+        ""
+      ],
+      "boca": [
+        "pendente",
+        ""
+      ],
+      "contorno": [
+        "pendente",
+        ""
+      ],
+      "assimetrias": [
+        "pendente",
+        ""
+      ],
+      "implantação": [
+        "pendente",
+        ""
+      ],
+      "orelhas": [
+        "pendente",
+        ""
+      ],
+      "pescoço": [
+        "pendente",
+        ""
+      ]
+    },
+    "frente": {
+      "olhos": [
+        "pendente",
+        ""
+      ],
+      "pálpebras": [
+        "pendente",
+        ""
+      ],
+      "nariz": [
+        "pendente",
+        ""
+      ],
+      "boca": [
+        "pendente",
+        ""
+      ],
+      "contorno": [
+        "pendente",
+        ""
+      ],
+      "assimetrias": [
+        "pendente",
+        ""
+      ],
+      "implantação": [
+        "pendente",
+        ""
+      ],
+      "orelhas": [
+        "pendente",
+        ""
+      ],
+      "pescoço": [
+        "pendente",
+        ""
+      ]
+    },
+    "três quartos direito": {
+      "olhos": [
+        "pendente",
+        ""
+      ],
+      "pálpebras": [
+        "pendente",
+        ""
+      ],
+      "nariz": [
+        "pendente",
+        ""
+      ],
+      "boca": [
+        "pendente",
+        ""
+      ],
+      "contorno": [
+        "pendente",
+        ""
+      ],
+      "assimetrias": [
+        "pendente",
+        ""
+      ],
+      "implantação": [
+        "pendente",
+        ""
+      ],
+      "orelhas": [
+        "pendente",
+        ""
+      ],
+      "pescoço": [
+        "pendente",
+        ""
+      ]
+    },
+    "perfil direito": {
+      "olhos": [
+        "pendente",
+        ""
+      ],
+      "pálpebras": [
+        "pendente",
+        ""
+      ],
+      "nariz": [
+        "pendente",
+        ""
+      ],
+      "boca": [
+        "pendente",
+        ""
+      ],
+      "contorno": [
+        "pendente",
+        ""
+      ],
+      "assimetrias": [
+        "pendente",
+        ""
+      ],
+      "implantação": [
+        "pendente",
+        ""
+      ],
+      "orelhas": [
+        "pendente",
+        ""
+      ],
+      "pescoço": [
+        "pendente",
+        ""
+      ]
+    }
+  },
+  "pontos": {},
+  "escopo": "rosto"
+}

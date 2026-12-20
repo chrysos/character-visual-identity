@@ -1,0 +1,19 @@
+{
+  "fase": "",
+  "fontes": {
+    "A": {"grupo": "", "sha256": "", "origem": "", "localizador": "", "limite": "", "inspecionada": false},
+    "B": {"grupo": "", "sha256": "", "origem": "", "localizador": "", "limite": "", "inspecionada": false}
+  },
+  "pecas": [
+    {
+      "nome": "",
+      "assimetrica": null,
+      "vistas": ["frente", "perfil esquerdo"],
+      "observacoes": [
+        {"fonte": "A", "vista": "frente", "direta": null, "detalhe": ""},
+        {"fonte": "B", "vista": "perfil esquerdo", "direta": null, "detalhe": ""}
+      ],
+      "decisoes": ""
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estudo facial</title>
+<style>
+*{box-sizing:border-box}body{max-width:1330px;margin:auto;background:#f6f4ee;color:#202e32;padding:3vw;font:15px/1.45 system-ui}header,nav,footer,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font:42px Georgia;margin:4px 0 12px}small{letter-spacing:2px;font-weight:650}button,select{border:1px solid #b5c0bd;padding:8px 12px;border-radius:7px;background:white;font:inherit;color:inherit}button{cursor:pointer}button:hover{background:#def4ea}input{accent-color:#155f57;vertical-align:middle}main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:26px;margin:20px 0}svg{width:100%;height:min(73vh,790px);display:block;background:#19272c;border-radius:12px}circle{cursor:move;touch-action:none}aside{background:white;border-radius:12px;padding:20px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{padding:9px 3px;border-bottom:1px solid #dbe1df;text-align:right}td:first-child,th:first-child{text-align:left}.key{font-weight:650;margin-bottom:12px}.key b{padding:5px 9px;border-radius:6px;background:#a1f1ea}.key b+b{background:#ffbf96}p{color:#485958}h2{font:25px Georgia;margin:8px 0}nav{padding:12px 0;border-block:1px solid #c6cfca}#status{font-size:13px}footer{margin-top:14px} @media(max-width:800px){main{display:block}aside{margin-top:14px;padding:12px}svg{height:60vh}h1{font-size:34px}}
+tbody tr.band{background:#ebf4ef;font-weight:650}</style>
+<header><div><small>ESTUDO DE PROPORÇÕES &nbsp; / &nbsp; 01</small><h1 id="title"></h1></div><div class="key"><b id="ref"></b><b id="cand"></b></div></header>
+<nav><select id="photo" aria-label="Imagem comparada"></select><select id="mode" aria-label="Visualização"><option>Sobreposição</option><option>Lado a lado</option><option>Referência</option><option>Comparação</option></select>
+<label>Opacidade <input type="range" min="0" max="100" value="85" id="mix"></label><label><input type="checkbox" id="a" checked>Traço A</label><label><input type="checkbox" id="b" checked>Traço B</label><label><input type="checkbox" id="ear" checked>Orelha</label><label><input type="checkbox" id="bands" checked>Larguras</label><label><input type="checkbox" id="lines">Contornos</label><label><input type="checkbox" id="points">Editar pontos</label></nav>
+<main><section><svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg><footer><label>Região <select id="region"><option>Rosto inteiro</option><option>Testa e olhos</option><option>Queixo e pescoço</option><option>Olho e orelha</option></select></label><button id="reset">Restaurar pontos</button></footer><p id="status">Ative a edição e arraste um ponto. O ajuste é recalculado ao soltar.</p></section>
+<aside><h2>Proporções aparentes</h2><label>Escala <select id="scale"><option>Olhos até boca</option><option>Entre pupilas</option></select></label>
+<p>Distâncias em pixels da referência e inclinação em graus. Δ indica B menos A após alinhar os olhos e aplicar uma escala uniforme.</p>
+<table><thead><tr><th>Medida</th><th>A</th><th>B</th><th>Δ</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="levels"></p><p id="note"></p><p>Na sobreposição, a linha B de largura é tracejada para revelar A. Na orelha, os pontos indicam marcos e o tracejado liga os pontos. Em Contornos, o tracejado sob o queixo indica sombra. Os pontos são estimativas manuais em 2D. Diferenças de pose e perspectiva permanecem.</p>
+<footer><button id="save">Salvar pontos JSON</button><button id="svg">Salvar painel SVG</button></footer></aside></main>
+<script>
+const d=/*DATA*/, $=id=>document.getElementById(id),S=$('stage'),orig=JSON.stringify(d.photos.map(x=>x.p)),ns=S.namespaceURI;
+$('title').textContent=document.title=d.title;$('note').textContent=d.note;
+d.photos.slice(1).forEach((x,i)=>$('photo').add(new Option(x.name,i+1)));
+let drag=null;
+const bands=d.bands||[];
+if(!bands.length){$('bands').checked=false;$('bands').disabled=true;$('lines').checked=true}
+$('levels').textContent=bands.map(([name,i,j,u,v,t])=>name+' · '+Math.round(t*100)+'% de '+(u===0?'olhos a boca':u===24?'queixo a gola':'boca a queixo')).join(' / ');
+if(!d.ear)$('ear').parentNode.hidden=true;
+function trans(p){
+ let [[x,y],[u,v],[bx,by]]=p,m=(x+u)/2,n=(y+v)/2,t=Math.atan2(v-y,u-x),c=Math.cos(t),s=Math.sin(t);
+ return {m,n,t,len:$('scale').selectedIndex?Math.hypot(u-x,v-y):(by-n)*c-(bx-m)*s}
+}
+function el(parent,name,attrs){let o=document.createElementNS(ns,name);for(let k in attrs)o.setAttribute(k,attrs[k]);parent.append(o);return o}
+function render(){
+ S.replaceChildren();let A=d.photos[0],B=d.photos[+$('photo').value],T=trans(A.p),mode=$('mode').selectedIndex;
+ $('ref').textContent='A · '+A.name;$('cand').textContent='B · '+B.name;
+ $('mix').disabled=mode!==0;
+ let [x,y,w,h]=d.box,z=$('region').selectedIndex;
+ if(z===3){x+=w*.35;y+=h*.30;w*=.58;h*=.44}else if(z){y+=h*(z===1?.08:.53);h*=.465;x+=w*.12;w*=.76}
+ S.setAttribute('viewBox',[x,y,mode===1?2*w+5:w,h].join(' '));
+ let sets=[A,B].map((f,i)=>{
+ let t=trans(f.p),k=T.len/t.len,r=-t.t,c=Math.cos(r)*k,s=Math.sin(r)*k;
+ let e=T.m-c*t.m+s*t.n,g=T.n-s*t.m-c*t.n;
+ let q=f.p.map(([u,v])=>[c*u-s*v+e,s*u+c*v+g]);
+ for(let [,l,h,u,v,t] of bands){
+  let level=q[u][1]+(q[v][1]-q[u][1])*t;
+  q[l][1]=q[h][1]=level
+ }
+ return {f,q,i,mat:new DOMMatrix([c,s,-s,c,e,g]),shift:mode===1?i*(w+5):0}
+ });
+ S.style.height=mode===1?"auto":"";let visible=sets.filter(o=>mode<2||o.i===mode-2);
+ for(let o of visible){
+ let cp=el(S,'clipPath',{id:'clip'+o.i});el(cp,'rect',{x:x+o.shift,y,width:w,height:h});
+ let G=el(S,'g',{'clip-path':'url(#clip'+o.i+')'});
+ el(G,'image',{href:o.f.uri,transform:'translate('+o.shift+' 0) '+o.mat,opacity:o.i&&mode===0?$('mix').value/100:1});
+ }
+ for(let o of visible){
+ if(!$(o.i?'b':'a').checked)continue;
+ let G=el(S,'g',{transform:'translate('+o.shift+' 0)',fill:'none',stroke:o.i?'#ff853c':'#00efe0','stroke-width':1.35,'stroke-linejoin':'round'});
+ if(d.ear&&$('ear').checked){
+ let [eye,root,top,rim,lobe,base,jaw]=d.ear.map(i=>o.q[i]);
+ let color=o.i?'#ff853c':'#00efe0';
+ let line=(pts,dash='none')=>el(G,'polyline',{points:pts.map(p=>p.join(',')).join(' '),'stroke-width':1.1,'stroke-dasharray':dash});
+ line([eye,[root[0],eye[1]],root]);line([top,lobe],'3 3');
+ line([root,top,rim,lobe,base,jaw,o.q[d.earEnd??52]],'2 2');
+ for(let [cx,cy] of [eye,root,top,rim,lobe,base,jaw])el(G,'circle',{cx,cy,r:2.15,fill:color,stroke:'#11282d','stroke-width':.65});
+ }
+ if($('bands').checked)bands.forEach(([name,l,h],idx)=>{
+ let [a,b]=o.q[l],end=o.q[h][0];
+ let path='M'+a+' '+b+'H'+end+'M'+a+' '+(b-5)+'v10M'+end+' '+(b-5)+'v10';
+ el(G,'path',{d:path,stroke:'#192328','stroke-opacity':.6,'stroke-width':2.4});
+ el(G,'path',{d:path,'stroke-width':1.6,'stroke-dasharray':mode===0&&o.i?'5 4':'none'});
+ if(mode!==0||!o.i){el(G,'circle',{cx:a-13,cy:b,r:7,fill:'#17272b',stroke:'none'});el(G,'text',{x:a-13,y:b+3.3,fill:'white',stroke:'none','text-anchor':'middle','font-size':9}).textContent=idx+1}
+ });
+ if($('lines').checked)d.paths.forEach((ids,j)=>el(G,'polyline',{points:ids.map(n=>o.q[n].join(',')).join(' '),'stroke-dasharray':d.soft.includes(j)?'4 3':'none'}));
+ if($('points').checked)o.q.forEach(([cx,cy],j)=>{
+ if(d.ear?.includes(j)&&!$('ear').checked)return;
+ if(bands.some(([,l,h])=>j===l||j===h)&&!$('bands').checked)return;
+ let dot=el(G,'circle',{cx,cy,r:2.8,fill:o.i?'#ff853c':'#00efe0',stroke:'#10272a','stroke-width':.65});
+ el(dot,'title',{}).textContent=d.labels[j];dot.onpointerdown=ev=>{drag={o,j,dot};S.setPointerCapture(ev.pointerId);$('status').textContent=o.f.name+' · '+d.labels[j]}})
+ }
+ $('rows').replaceChildren();
+ for(let [name,i,j,type] of [...bands.map(([n,i,j],k)=>[(k+1)+' · '+n,i,j,'x']),...d.metrics]){
+
+ let vals=sets.map(({q})=>{let u=q[i],v=q[j];return Math.round(10*(type==='angle'?Math.atan2(Math.abs(v[0]-u[0]),Math.abs(v[1]-u[1]))*180/Math.PI:type==='offset'?Math.abs(u[0]-T.m):type==='absx'?Math.abs(v[0]-u[0]):type==='x'?v[0]-u[0]:type==='y'?v[1]-u[1]: (type==='eye'?-1:1)*(u[1]-T.n)))/10});
+ let diff=Math.round(10*(vals[1]-vals[0]))/10,row=$('rows').insertRow();if(row.rowIndex<=bands.length)row.className="band";[name,...vals,(diff>0?'+':'')+diff].forEach(v=>row.insertCell().textContent=String(v).replace(".",","))}
+}
+S.onpointermove=e=>{if(!drag)return;let {o,j,dot}=drag,p=new DOMPoint(e.clientX,e.clientY).matrixTransform(S.getScreenCTM().inverse());p.x-=o.shift;if(bands.some(([,l,h])=>j===l||j===h))p.y=o.q[j][1];dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);let a=p.matrixTransform(o.mat.inverse());o.f.p[j]=[a.x,a.y].map(x=>Math.round(x*10)/10)};
+S.onpointerup=S.onpointercancel=()=>{drag=null;render()};
+function save(name,body,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('save').onclick=()=>save('pontos.json',JSON.stringify(d,(k,v)=>k==='uri'?undefined:v,2),'application/json');
+$('svg').onclick=()=>save('mapa.svg',new XMLSerializer().serializeToString(S),'image/svg+xml');
+$('reset').onclick=()=>{JSON.parse(orig).forEach((p,i)=>d.photos[i].p=p);render()};
+document.querySelectorAll('select,input').forEach(a=>a.oninput=render);render();
+</script></html>

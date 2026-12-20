@@ -1,0 +1,4 @@
+interface:
+  display_name: "Identidade visual de personagem"
+  short_description: "Pesquise, humanize e preserve personagens realistas"
+  default_prompt: "Use $identidade-visual-personagem para humanizar um personagem, construir ou reutilizar uma referência realista com fontes, fase da vida e iluminação local."

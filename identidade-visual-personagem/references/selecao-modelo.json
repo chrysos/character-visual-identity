@@ -1,0 +1,52 @@
+{
+  "fase": "",
+  "destino": "",
+  "dispensas": null,
+  "shaVestuario": "",
+  "geometria": "primeira prancha",
+  "fotografia": {"sem_par": ""},
+  "operacao": "nova",
+  "vestuario": "vestuario.json",
+  "limite": 5,
+  "recorrencias": [],
+  "identidade": "",
+  "preservar": {
+    "atributo": ""
+  },
+  "anexos": [
+    {
+      "arquivo": "",
+      "sha256": "",
+      "tipo": "historica",
+      "papel": "identidade",
+      "inspecao": "pendente",
+      "regioes": []
+    }
+  ],
+  "consulta": [
+    {
+      "arquivo": "",
+      "sha256": "",
+      "tipo": "foto_real",
+      "papel": "textura",
+      "inspecao": "pendente",
+      "regioes": [
+        "testa",
+        "bochecha",
+        "boca"
+      ],
+      "fonte": "",
+      "compativel": false
+    }
+  ],
+  "matriz": "",
+  "shaFichaMatriz": "",
+  "escopo": "rosto",
+  "vistas": [
+    "perfil esquerdo",
+    "três quartos esquerdo",
+    "frente",
+    "três quartos direito",
+    "perfil direito"
+  ]
+}
