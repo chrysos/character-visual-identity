@@ -4,13 +4,25 @@ Skill para Codex que ajuda a manter a aparência de uma pessoa ou personagem ent
 
 **Prévia experimental em português.** A geração depende de uma ferramenta de imagem disponível no seu ambiente. Os scripts locais ajudam a revisar as imagens e não fazem reconhecimento facial.
 
-## Exemplo de uso
+## Estudos de identidade visual
 
-> Construa a identidade visual de uma pesquisadora fictícia de 42 anos. Valide rosto, cabelo, olhos e iluminação antes de criar o figurino. Depois, confira se a fisionomia se manteve no perfil e no corpo inteiro.
+### 01 · Barack Obama em dezembro de 2012
 
-![Prancha sintética de Barack Obama em três ângulos, com aparência inspirada em dezembro de 2012](exemplos/obama-2012.png)
+**Como preservar o rosto quando a expressão muda?** O sorriso altera a abertura da boca e o volume aparente das bochechas. Neste estudo, cada fotografia ajudou a responder a uma pergunta diferente.
 
-*Estudo gerado por IA para ilustrar a continuidade visual. A prancha é anterior ao protocolo atual de cinco ângulos. Não é uma fotografia histórica nem implica endosso.*
+> Reconstrua a aparência de Barack Obama em dezembro de 2012. Mostre o rosto de frente, em três quartos e de perfil, com expressão neutra. Mantenha a câmera e a iluminação fixas. Preserve as assimetrias naturais ao girar a cabeça.
+
+![Estudo sintético de Barack Obama em três ângulos, inspirado em dezembro de 2012](exemplos/obama-2012.png)
+
+*Imagem gerada por IA. Esta prancha de três vistas é anterior ao protocolo atual de cinco ângulos.*
+
+| Referência fotográfica | O que observar |
+| --- | --- |
+| [Retrato frontal](https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg) | Largura do rosto, implantação do cabelo e posição das orelhas. |
+| [Registro no Salão Oval](https://commons.wikimedia.org/wiki/File:Barack_Obama_in_the_Oval_Office.jpg) | Abertura das pálpebras e formato dos lábios em repouso. A mão encobre parte da mandíbula. |
+| [Vista lateral](https://commons.wikimedia.org/wiki/File:Barack_Obama_profile.jpg) | Contorno do nariz e do queixo. A inclinação da cabeça limita a precisão do perfil reconstruído. |
+
+**Decisão de reconstrução.** Marcamos 66 pontos em cada uma das duas primeiras fotos. Ao trocar a escala de comparação da distância entre olhos e boca pela distância entre as pupilas, a mesma face passou de aparentemente mais estreita a mais larga. Por isso, mantivemos a silhueta do retrato frontal e usamos a segunda foto para orientar a expressão em repouso.
 
 ## Instalação
 
