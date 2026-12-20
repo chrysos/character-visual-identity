@@ -34,6 +34,32 @@ The [standing photograph at the Pentagon](https://commons.wikimedia.org/wiki/Fil
 
 **What we checked.** Both sheets are AI-generated reconstructions. We compared five facial landmarks across the three angles shared with the earlier portrait and then checked all five full-body views against the new facial sheet. We reviewed lighting and overall pose visually because the earlier sheets had only three views. Use the close-ups to judge details such as iris color and skin texture.
 
+## 02 · Nicholas II, 1896
+
+How much of a face can we recover from a photograph taken in 1896? We used three historical photographs to guide the reconstruction. The two frontal views let us compare 33 landmarks per photograph. The family portrait provided a separate check at an angle.
+
+### Historical photographs
+
+| [N05 · Nicholas II with the Duke of Connaught](https://commons.wikimedia.org/wiki/File%3ATsar_Nicholas_II_and_the_Duke_Arthur_of_Connaught.jpg) | [N03 · Standing portrait without headgear](https://commons.wikimedia.org/wiki/File%3ANicholas_II%2C_Emperor_of_Russia.jpg) | [N04 · Nicholas II with Alexandra and Olga](https://commons.wikimedia.org/wiki/File%3A1896._%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_II_%D1%81_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B9_%D0%A4%D0%B5%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9_%D0%B8_%D0%B4%D0%BE%D1%87%D0%B5%D1%80%D1%8C%D1%8E_%D0%9E%D0%BB%D1%8C%D0%B3%D0%BE%D0%B9.jpg) |
+| --- | --- | --- |
+| [![Nicholas II with the Duke of Connaught](examples/nicholas-ii/N05.jpg)](https://commons.wikimedia.org/wiki/File%3ATsar_Nicholas_II_and_the_Duke_Arthur_of_Connaught.jpg) | [![Standing portrait without headgear](examples/nicholas-ii/N03.jpg)](https://commons.wikimedia.org/wiki/File%3ANicholas_II%2C_Emperor_of_Russia.jpg) | [![Nicholas II with Alexandra and Olga](examples/nicholas-ii/N04.jpg)](https://commons.wikimedia.org/wiki/File%3A1896._%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_II_%D1%81_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B9_%D0%A4%D0%B5%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9_%D0%B8_%D0%B4%D0%BE%D1%87%D0%B5%D1%80%D1%8C%D1%8E_%D0%9E%D0%BB%D1%8C%D0%B3%D0%BE%D0%B9.jpg) |
+| Nicholas is on the left. This was the clearest view of his hairline, eyebrows, moustache and beard. | The frontal pose helped check face width, the slope of the shoulders and the proportions of the standing figure. | The slight turn shows how the ear sits relative to the temple and how the moustache meets the beard. |
+| Robert Milne, 1896 · Royal Collection, RCIN 2160257 | Unknown photographer, 1896 · Royal Collection, RCIN 2926933 | Sergey Levitsky, circa 1896 |
+
+*Click a photograph for its source record and rights information on Wikimedia Commons.*
+
+### Facial reconstruction
+
+![AI-generated five-view study of Nicholas II at age 28](examples/nicholas-ii/face.png)
+
+Neither side was photographed in full profile in these three sources. Both profiles are reconstructions. The beard hides the chin, and the high collars limit what we can infer about the neck.
+
+### Full-body reconstruction
+
+![AI-generated five-view full-body study of Nicholas II in neutral clothing](examples/nicholas-ii/body.png)
+
+The plain shirt and trousers make the silhouette easier to compare across views. They are a study outfit, not a reconstruction of a particular uniform.
+
 ## Install
 
 You’ll need Git, Python 3, and ImageMagick 7. Run these commands in a Bash-compatible shell.
