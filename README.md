@@ -8,11 +8,15 @@ A Codex skill for keeping a character recognizable across portraits, full-body s
 
 **How do you preserve a face when the expression changes?** A smile changes the shape of the mouth and how full the cheeks appear. For this study, we used three photographs to answer different questions.
 
-> Use $character-visual-identity to reconstruct Barack Obama’s appearance in December 2012. Show a neutral expression from the front, in three-quarter view, and in profile. Keep the camera and lighting fixed. Preserve natural asymmetries as the head turns.
+**Example request**
 
-![AI-generated study of Barack Obama in three views, based on his appearance in December 2012](examples/obama-2012.png)
+> Use $character-visual-identity to reconstruct Barack Obama’s appearance in December 2012. Create a five-view portrait sheet and a matching full-body sheet. Keep his expression neutral, preserve natural asymmetries, and use the same soft studio lighting throughout.
 
-*AI-generated reconstruction. This three-view study predates the current five-view protocol.*
+### Facial reference
+
+![AI-generated portraits of Barack Obama in December 2012, from left profile through front to right profile](examples/obama-2012-face-v2.png)
+
+*From left to right, the views show his left profile, left three-quarter view, front, right three-quarter view, and right profile. The two left-side views extend the [earlier three-view study](examples/obama-2012.png).*
 
 | Photographic reference | What it tells us |
 | --- | --- |
@@ -21,6 +25,14 @@ A Codex skill for keeping a character recognizable across portraits, full-body s
 | [Side view](https://commons.wikimedia.org/wiki/File:Barack_Obama_profile.jpg) | Nose and chin contours. The head tilt limits the precision of the reconstructed profile. |
 
 **Why we kept the frontal outline.** We marked 66 landmarks on each of the first two photographs. When we aligned them using eye-to-mouth distance, the second face appeared narrower. When we used the distance between the pupils, it appeared wider. We kept the outline from the frontal portrait and used the second photograph to guide the resting expression.
+
+### Full-body reference
+
+![AI-generated full-length views of Barack Obama in a navy suit, white shirt and blue tie, in the same five poses](examples/obama-2012-body-v2.png)
+
+The [standing photograph at the Pentagon](https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Secretary_of_Defense_Leon_E._Panetta_observe_a_moment_of_silence_at_the_Pentagon_Memorial_Sept_120911-D-NI589-408.jpg) helped establish shoulder slope and posture. A [rear view while walking](https://commons.wikimedia.org/wiki/File:P102812PS-0145_%288227356695%29.jpg) helped estimate leg proportions. We used 1.85 m as a working height. The suit is illustrative.
+
+**What we checked.** Both sheets are AI-generated reconstructions. We compared five facial landmarks across the three angles shared with the earlier portrait and then checked all five full-body views against the new facial sheet. We reviewed lighting and overall pose visually because the earlier sheets had only three views. Use the close-ups to judge details such as iris color and skin texture.
 
 ## Install
 
